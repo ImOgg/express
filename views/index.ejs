@@ -1,0 +1,41 @@
+<%- include('partials/header', { title: title, page: 'home' }) %>
+  
+  <div class="container">
+  
+    <main>
+      <div style="text-align: center; margin: 30px 0; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px;">
+        <h1>🎉 歡迎來到 <%= title %></h1>
+        <p style="font-size: 18px; margin-top: 10px;">完整的 Express.js 網站專案，包含使用者註冊、登入功能</p>
+      </div>
+      
+      <section id="about" style="background: white; border-radius: 8px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h2 style="color: #495057; margin-bottom: 15px;">🚀 關於本專案</h2>
+        <p style="margin-bottom: 15px;">這個專案使用了以下現代化技術：</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+          <div style="padding: 15px; background: #f8f9fa; border-left: 4px solid #007bff; border-radius: 4px;">
+            <strong>Express.js</strong><br><small>Node.js 網路框架</small>
+          </div>
+          <div style="padding: 15px; background: #f8f9fa; border-left: 4px solid #28a745; border-radius: 4px;">
+            <strong>MySQL + Prisma</strong><br><small>資料庫 ORM</small>
+          </div>
+          <div style="padding: 15px; background: #f8f9fa; border-left: 4px solid #dc3545; border-radius: 4px;">
+            <strong>JWT + bcrypt</strong><br><small>安全認證系統</small>
+          </div>
+          <div style="padding: 15px; background: #f8f9fa; border-left: 4px solid #ffc107; border-radius: 4px;">
+            <strong>SweetAlert2</strong><br><small>美觀的使用者介面</small>
+          </div>
+        </div>
+      </section>
+      
+      <section style="background: white; border-radius: 8px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center;">
+        <h2 style="color: #495057; margin-bottom: 15px;">🌟 開始使用</h2>
+        <p style="margin-bottom: 20px;">體驗完整的使用者認證系統</p>
+        <div>
+          <a href="/register" style="display: inline-block; background: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 25px; margin: 5px; font-weight: bold; transition: background-color 0.3s;">📝 立即註冊</a>
+          <a href="/login" style="display: inline-block; background: #28a745; color: white; padding: 12px 24px; text-decoration: none; border-radius: 25px; margin: 5px; font-weight: bold; transition: background-color 0.3s;">🔐 會員登入</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

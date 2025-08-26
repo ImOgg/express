@@ -1,0 +1,71 @@
+<%- include('partials/header', { title: title, page: 'about' }) %>
+  
+  <div class="container">
+    <main>
+      <div style="text-align: center; margin: 30px 0; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px;">
+        <h1>📖 關於本專案</h1>
+        <p style="font-size: 18px; margin-top: 10px;">了解我們使用的技術和架構</p>
+      </div>
+      
+      <section style="background: white; border-radius: 8px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h2 style="color: #495057; margin-bottom: 15px;">🛠️ 技術架構</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+          <div style="border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; background: #f8f9fa;">
+            <h3 style="color: #007bff; margin-bottom: 10px;">🌐 後端技術</h3>
+            <ul style="list-style: none; padding: 0;">
+              <li style="padding: 5px 0; border-left: 3px solid #007bff; padding-left: 10px; margin: 5px 0;"><strong>Express.js</strong> - 網路框架</li>
+              <li style="padding: 5px 0; border-left: 3px solid #28a745; padding-left: 10px; margin: 5px 0;"><strong>Node.js</strong> - 執行環境</li>
+              <li style="padding: 5px 0; border-left: 3px solid #17a2b8; padding-left: 10px; margin: 5px 0;"><strong>Prisma ORM</strong> - 資料庫操作</li>
+              <li style="padding: 5px 0; border-left: 3px solid #6f42c1; padding-left: 10px; margin: 5px 0;"><strong>MySQL</strong> - 資料庫</li>
+            </ul>
+          </div>
+          <div style="border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; background: #f8f9fa;">
+            <h3 style="color: #28a745; margin-bottom: 10px;">🔐 安全功能</h3>
+            <ul style="list-style: none; padding: 0;">
+              <li style="padding: 5px 0; border-left: 3px solid #dc3545; padding-left: 10px; margin: 5px 0;"><strong>JWT Token</strong> - 身份驗證</li>
+              <li style="padding: 5px 0; border-left: 3px solid #fd7e14; padding-left: 10px; margin: 5px 0;"><strong>bcrypt</strong> - 密碼加密</li>
+              <li style="padding: 5px 0; border-left: 3px solid #20c997; padding-left: 10px; margin: 5px 0;"><strong>Zod</strong> - 資料驗證</li>
+              <li style="padding: 5px 0; border-left: 3px solid #6610f2; padding-left: 10px; margin: 5px 0;"><strong>中介軟體</strong> - 路由保護</li>
+            </ul>
+          </div>
+          <div style="border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; background: #f8f9fa;">
+            <h3 style="color: #dc3545; margin-bottom: 10px;">🎨 前端技術</h3>
+            <ul style="list-style: none; padding: 0;">
+              <li style="padding: 5px 0; border-left: 3px solid #ffc107; padding-left: 10px; margin: 5px 0;"><strong>EJS</strong> - 模板引擎</li>
+              <li style="padding: 5px 0; border-left: 3px solid #e83e8c; padding-left: 10px; margin: 5px 0;"><strong>SweetAlert2</strong> - 美觀彈窗</li>
+              <li style="padding: 5px 0; border-left: 3px solid #6f42c1; padding-left: 10px; margin: 5px 0;"><strong>響應式設計</strong> - 適配各裝置</li>
+              <li style="padding: 5px 0; border-left: 3px solid #20c997; padding-left: 10px; margin: 5px 0;"><strong>現代 CSS</strong> - 漸變和動畫</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section style="background: white; border-radius: 8px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h2 style="color: #495057; margin-bottom: 15px;">✨ 專案特色</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+          <div style="text-align: center; padding: 20px; border: 2px solid #007bff; border-radius: 8px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">🔒</div>
+            <h4 style="color: #007bff;">完整認證系統</h4>
+            <p style="color: #6c757d; font-size: 14px;">註冊、登入、JWT驗證</p>
+          </div>
+          <div style="text-align: center; padding: 20px; border: 2px solid #28a745; border-radius: 8px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">💾</div>
+            <h4 style="color: #28a745;">資料庫整合</h4>
+            <p style="color: #6c757d; font-size: 14px;">MySQL + Prisma ORM</p>
+          </div>
+          <div style="text-align: center; padding: 20px; border: 2px solid #dc3545; border-radius: 8px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">🎨</div>
+            <h4 style="color: #dc3545;">現代化介面</h4>
+            <p style="color: #6c757d; font-size: 14px;">SweetAlert2 + 響應式設計</p>
+          </div>
+          <div style="text-align: center; padding: 20px; border: 2px solid #ffc107; border-radius: 8px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">⚡</div>
+            <h4 style="color: #ffc107;">高效能架構</h4>
+            <p style="color: #6c757d; font-size: 14px;">Express.js + 現代工具</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

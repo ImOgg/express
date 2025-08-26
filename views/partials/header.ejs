@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SweetAlert2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; }
+    .nav { text-align: center; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .nav a { margin: 0 15px; text-decoration: none; color: white; font-weight: bold; padding: 8px 16px; border-radius: 20px; transition: background-color 0.3s; }
+    .nav a:hover { background-color: rgba(255,255,255,0.2); }
+    .nav a.active { background-color: rgba(255,255,255,0.3); }
+    .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+    .logout-btn { background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; margin-left: 15px; font-weight: bold; transition: background-color 0.3s; }
+    .logout-btn:hover { background: #c82333; }
+    .auth-section { display: inline-block; margin-left: 15px; }
+    .auth-section.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="/" class="<%= page === 'home' ? 'active' : '' %>">首頁</a>
+    <a href="/about" class="<%= page === 'about' ? 'active' : '' %>">關於</a>
+    
+    <!-- 未登入時顯示 -->
+    <span class="auth-section" id="guest-nav">
+      <a href="/register" class="<%= page === 'register' ? 'active' : '' %>">註冊</a>
+      <a href="/login" class="<%= page === 'login' ? 'active' : '' %>">登入</a>
+    </span>
+    
+    <!-- 已登入時顯示 -->
+    <span class="auth-section hidden" id="user-nav">
+      <a href="/dashboard" class="<%= page === 'dashboard' ? 'active' : '' %>">會員頁面</a>
+      <button class="logout-btn" onclick="logout()">🚪 登出</button>
+    </span>
+  </nav>
+  
+  <script>
+    // 檢查登入狀態並更新導航欄
+    function updateNavigation() {
+      const token = localStorage.getItem('token');
+      const guestNav = document.getElementById('guest-nav');
+      const userNav = document.getElementById('user-nav');
+      
+      if (token) {
+        guestNav.classList.add('hidden');
+        userNav.classList.remove('hidden');
+      } else {
+        guestNav.classList.remove('hidden');
+        userNav.classList.add('hidden');
+      }
+    }
+
+    // 登出功能
+    function logout() {
+      Swal.fire({
+        title: '確定要登出嗎？',
+        text: '您將需要重新登入才能查看會員頁面',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: '確定登出',
+        cancelButtonText: '取消'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          localStorage.removeItem('token');
+          updateNavigation(); // 更新導航欄
+          Swal.fire({
+            title: '已登出',
+            text: '感謝您的使用！',
+            icon: 'success',
+            confirmButtonText: '確定'
+          }).then(() => {
+            // 如果在會員頁面，跳轉到首頁
+            if (window.location.pathname === '/dashboard') {
+              window.location.href = '/';
+            } else {
+              location.reload(); // 其他頁面只需重新載入
+            }
+          });
+        }
+      });
+    }
+
+    // 頁面載入時更新導航欄
+    document.addEventListener('DOMContentLoaded', updateNavigation);
+
+    // 監聽 storage 變化，當其他分頁登入/登出時同步更新
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'token') {
+        updateNavigation();
+      }
+    });
+  </script>
